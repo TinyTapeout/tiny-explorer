@@ -226,6 +226,11 @@ struct Circuit {
                     
                     s[w] = (old & ~(S_VISITED | V_MASK)) | S_INIT | (has_driven ? val : (old & V_MASK));
 
+                    // A previously initialized fanout may depend on this value.
+                    if ((old & V_MASK) != (s[w] & V_MASK)) {
+                        trigger_gate(w);
+                    }
+
                     if (depends_on_uninit) {
                         if (!(s[w] & S_DIRTY)) {
                             s[w] |= S_DIRTY;
