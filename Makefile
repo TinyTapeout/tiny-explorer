@@ -34,9 +34,17 @@ TARGETS = explorer
 
 
 # Rules
-.PHONY: all clean
+.PHONY: all clean test
 
 all: $(TARGETS)
+
+TEST_CXXFLAGS ?= -std=c++20 -O2
+
+test: tests/fetsim_init_test
+	./tests/fetsim_init_test
+
+tests/fetsim_init_test: tests/fetsim_init_test.cpp src/fetsim.h src/geom.h
+	$(CXX) $(CPPFLAGS) $(TEST_CXXFLAGS) -Isrc $< -o $@
 
 explorer: $(OBJS)
 	@echo "🚀 Linking explorer..."
@@ -64,6 +72,7 @@ src/main.o: src/main.cpp
 
 clean:
 	@rm -f $(OBJS) $(DEPS) $(TARGETS)
+	@rm -f tests/fetsim_init_test
 
 	@find . -name "*.o" -delete
 	@find . -name "*.d" -delete

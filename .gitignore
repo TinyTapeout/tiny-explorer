@@ -1,6 +1,7 @@
 # Native binaries
 /explorer
 /fetsim
+/tests/fetsim_init_test
 
 # Processing logs and reports
 /logs/

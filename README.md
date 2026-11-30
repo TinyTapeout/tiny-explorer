@@ -64,6 +64,10 @@ To clean build artifacts:
 make clean
 ```
 
+Run the switch-level simulator regression tests with `make test` (or
+`make test CXX=g++`). They only need a C++20 compiler and do not require the
+layout-parsing dependencies or a PDK.
+
 ### 3. Running the Web Application Locally
 Once `explorer.wasm` is built, serve the repository root using any static local HTTP server (required to allow Web Worker and WASM file loading):
 ```bash
