@@ -124,8 +124,8 @@ inline const PdkMap& getPdkMaps() {
             {{30, 0}, L_POLY}, {{33, 0}, L_LICON},
             // gf180mcuD calls it met1, but I call it LI1 to match other PDKs
             {{34, 0}, L_LI1},  {{35, 0}, L_MCON}, {{34,10}, L_LI1}, // labels
-            {{36, 0}, L_MET1}, {{38, 0}, L_VIA1},
-            {{42, 0}, L_MET2}, {{40, 0}, L_VIA2},
+            {{36, 0}, L_MET1}, {{38, 0}, L_VIA1}, {{36,10}, L_MET1}, // labels
+            {{42, 0}, L_MET2}, {{40, 0}, L_VIA2}, {{42,10}, L_MET2}, // labels
             {{46, 0}, L_MET3}, {{41, 0}, L_VIA3}, {{46,10}, L_MET3}, // labels
             {{81, 0}, L_MET4}
         }}
